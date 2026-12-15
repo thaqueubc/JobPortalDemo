@@ -1,0 +1,41 @@
+@page "{id:int}"
+@model ApplyModel
+@{
+    ViewData["Title"] = "Apply - " + Model.Job.Title;
+}
+
+<p><a asp-page="/Details" asp-route-id="@Model.Job.Id">&larr; Back to job</a></p>
+
+@if (Model.Submitted)
+{
+    <div class="card success">
+        <h2>Thanks, @Model.Application.FullName!</h2>
+        <p>Your application for <strong>@Model.Job.Title</strong> at @Model.Job.Company was received.</p>
+        <a class="button" asp-page="/Index">Browse more jobs</a>
+    </div>
+}
+else
+{
+    <div class="card">
+        <h1>Apply: @Model.Job.Title</h1>
+        <p class="meta">@Model.Job.Company &middot; @Model.Job.Location</p>
+
+        <form method="post" class="form">
+            <div asp-validation-summary="ModelOnly" class="error"></div>
+
+            <label asp-for="Application.FullName"></label>
+            <input asp-for="Application.FullName" />
+            <span asp-validation-for="Application.FullName" class="error"></span>
+
+            <label asp-for="Application.Email"></label>
+            <input asp-for="Application.Email" />
+            <span asp-validation-for="Application.Email" class="error"></span>
+
+            <label asp-for="Application.CoverLetter"></label>
+            <textarea asp-for="Application.CoverLetter" rows="6"></textarea>
+            <span asp-validation-for="Application.CoverLetter" class="error"></span>
+
+            <button type="submit">Submit application</button>
+        </form>
+    </div>
+}

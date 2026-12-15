@@ -1,0 +1,31 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Find a Job";
+}
+
+<section class="hero">
+    <h1>Find your next job</h1>
+    <form method="get" class="search">
+        <input asp-for="Keyword" placeholder="Job title, company or skill" />
+        <input asp-for="Location" placeholder="City or Remote" />
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<p class="muted">@Model.Jobs.Count job(s) found</p>
+
+@if (Model.Jobs.Count == 0)
+{
+    <p>No jobs match your search. <a asp-page="/Index">Clear filters</a></p>
+}
+
+@foreach (var job in Model.Jobs)
+{
+    <div class="card">
+        <h2><a asp-page="/Details" asp-route-id="@job.Id">@job.Title</a></h2>
+        <p class="meta">@job.Company &middot; @job.Location &middot; <span class="tag">@job.Type</span></p>
+        <p>@job.Description</p>
+        <p class="meta">@job.Salary &middot; Posted @job.PostedOn.ToString("MMM d, yyyy")</p>
+    </div>
+}
